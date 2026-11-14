@@ -108,7 +108,7 @@ namespace HashifyNet.Core
 				throw new ArgumentNullException(nameof(data));
 			}
 
-			TransformBytes(data, 0, data.Length, CancellationToken.None);
+			TransformBytes(data, 0, data.Length, cancellationToken);
 		}
 
 		/// <summary>
@@ -118,7 +118,7 @@ namespace HashifyNet.Core
 		/// <param name="offset"><inheritdoc/></param>
 		/// <param name="count"><inheritdoc/></param>
 		public void TransformBytes(byte[] data, int offset, int count) =>
-			TransformBytes(data, 0, data.Length, CancellationToken.None);
+			TransformBytes(data, offset, count, CancellationToken.None);
 
 		/// <summary>
 		/// <inheritdoc/>
